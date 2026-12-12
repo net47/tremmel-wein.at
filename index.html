@@ -42,15 +42,16 @@
 							<h2>Weinbau Tremmel</h2>
 						</header>
 						<p>
-							Klosterhof 14
+							<span data-contact="S2xvc3RlcmhvZiAxNA=="></span>
 							<br>
-							3552 Lengenfeld
+							<span data-contact="MzU1MiBMZW5nZW5mZWxk"></span>
 						</p>
 						<footer>
 							<p>
-								<i class="fa fa-phone"></i> +43 676 5705145<br>
-								<i class="fa fa-envelope"></i> <a href="mailto:kontakt@tremmel-wein.at">E-Mail</a>
+								<i class="fa fa-phone"></i> <a data-contact="KzQzIDY3NiA1NzA1MTQ1" data-contact-link="tel"></a><br>
+								<i class="fa fa-envelope"></i> <a data-contact="a29udGFrdEB0cmVtbWVsLXdlaW4uYXQ=" data-contact-link="mailto">E-Mail</a>
 							</p>
+							<noscript>Bitte JavaScript aktivieren, um die Kontaktdaten anzuzeigen.</noscript>
 						</footer>
 					</section>
 
@@ -68,15 +69,16 @@
 									<span class="close">&times;</span>
 
 									<h2>IMPRESSUM:</h2>
+									<noscript>Bitte JavaScript aktivieren, um die Kontaktdaten anzuzeigen.</noscript>
 
 									<p>Für den Inhalt verantwortlich:</p>
 									
-									<p></p>Weinbau Hubert Tremmel<br />
-									Klosterhof 14<br />
-									A-3552 Lengenfeld<br />
+									<p>Weinbau Hubert Tremmel<br />
+									<span data-contact="S2xvc3RlcmhvZiAxNA=="></span><br />
+									<span data-contact="QS0zNTUyIExlbmdlbmZlbGQ="></span><br />
 									AUSTRIA<br />
-									Tel. +43 (676) 5705145<br />
-									kontakt@tremmel-wein.at</p>
+									Tel. <a data-contact="KzQzICg2NzYpIDU3MDUxNDU=" data-contact-link="tel"></a><br />
+									<a data-contact="a29udGFrdEB0cmVtbWVsLXdlaW4uYXQ=" data-contact-link="mailto"></a></p>
 									
 									<p>PRIVACY STATEMENT<br />
 									Unser Online Auftritt stellt die Privatsphäre seiner Besucher sicher. Alle Ihre Daten, die an uns übermittelt werden, behandeln wir vertraulich. Die Daten werden selbstverständlich auch nicht an Dritte weitergegeben.</p>
@@ -107,11 +109,11 @@
 									<p>SIE ERREICHEN UNS UNTER FOLGENDEN KONTAKTDATEN:<br />
 									
 									Weinbau Hubert Tremmel<br />
-									Klosterhof 14<br />
-									A-3552 Lengenfeld<br />
+									<span data-contact="S2xvc3RlcmhvZiAxNA=="></span><br />
+									<span data-contact="QS0zNTUyIExlbmdlbmZlbGQ="></span><br />
 									AUSTRIA<br />
-									Tel. +43 (676) 5705145<br />
-									kontakt@tremmel-wein.at<br /></p>
+									Tel. <a data-contact="KzQzICg2NzYpIDU3MDUxNDU=" data-contact-link="tel"></a><br />
+									<a data-contact="a29udGFrdEB0cmVtbWVsLXdlaW4uYXQ=" data-contact-link="mailto"></a><br /></p>
 									
 									<p>Stand August 2022</p>
 
@@ -125,6 +127,23 @@
 			</div>
 
 		<!-- Scripts -->
+			<script>
+				const decoder = new TextDecoder();
+				for (const field of document.querySelectorAll("[data-contact]")) {
+					const bytes = Uint8Array.from(atob(field.dataset.contact), character => character.charCodeAt(0));
+					const value = decoder.decode(bytes);
+
+					if (field.dataset.contactLink === "tel") {
+						field.href = "tel:" + value.replace(/[^+\d]/g, "");
+					} else if (field.dataset.contactLink === "mailto") {
+						field.href = "mailto:" + value;
+					}
+
+					if (!field.textContent) {
+						field.textContent = value;
+					}
+				}
+			</script>
 			<script>
 				if ('addEventListener' in window) {
 					window.addEventListener('load', function() { document.body.className = document.body.className.replace(/\bis-preload\b/, ''); });
